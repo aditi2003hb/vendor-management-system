@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Admin Login / Registration</h2>
+    
+    <div class="tabs">
+        <button class="tab active" data-tab="login-tab">Login</button>
+        <button class="tab" data-tab="register-tab">Register</button>
+    </div>
+    
+    <div id="login-tab" class="tab-content active">
+        <form id="login-admin-form">
+            <div class="form-group">
+                <label for="admin-name">Admin Name</label>
+                <input type="text" id="admin-name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="admin-uuid">Admin UUID</label>
+                <input type="text" id="admin-uuid" required>
+            </div>
+            
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </div>
+    
+    <div id="register-tab" class="tab-content">
+        <form id="register-admin-form">
+            <div class="form-group">
+                <label for="admin-name">Admin Name</label>
+                <input type="text" id="admin-name" required>
+            </div>
+            
+            <button type="submit" class="btn">Register</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

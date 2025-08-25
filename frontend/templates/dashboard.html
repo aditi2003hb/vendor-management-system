@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <h3 id="users-count">0</h3>
+        <p>Total Users</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3 id="clients-count">0</h3>
+        <p>Total Clients</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3 id="total-users-pending">0.00</h3>
+        <p>Total Users Pending</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3 id="total-clients-pending">0.00</h3>
+        <p>Total Clients Pending</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Welcome, <span id="admin-name">Admin</span></h2>
+    <p>Manage your users and clients from the dashboard.</p>
+</div>
+
+<input type="hidden" id="admin-uuid" value="{{ admin_uuid }}">
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadDashboard('{{ admin_uuid }}');
+    });
+</script>
+{% endblock %}

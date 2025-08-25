@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Client Records</h2>
+    
+    <form id="add-client-record-form">
+        <div class="form-group">
+            <label for="client-transaction-type">Transaction Type</label>
+            <select id="client-transaction-type" required>
+                <option value="credit">Credit</option>
+                <option value="debit">Debit</option>
+            </select>
+        </div>
+        
+        <div id="client-credit-amount-field">
+            <div class="form-group">
+                <label for="client-credit-amount">Credit Amount</label>
+                <input type="number" step="0.01" id="client-credit-amount">
+            </div>
+        </div>
+        
+        <div id="client-debit-amount-field" style="display: none;">
+            <div class="form-group">
+                <label for="client-debit-amount">Debit Amount</label>
+                <input type="number" step="0.01" id="client-debit-amount">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="client-profit-loss">Profit/Loss</label>
+            <input type="number" step="0.01" id="client-profit-loss">
+        </div>
+        
+        <button type="submit" class="btn">Add Record</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Records</h2>
+    <table id="client-records-table">
+        <thead>
+            <tr>
+                <th>Transaction Type</th>
+                <th>Date</th>
+                <th>Credit Amount</th>
+                <th>Debit Amount</th>
+                <th>Profit/Loss</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Records will be loaded here -->
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Calculation Details</h2>
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3 id="client-total-debit">0.00</h3>
+            <p>Total Debit</p>
+        </div>
+        
+        <div class="stat-card">
+            <h3 id="client-total-credit">0.00</h3>
+            <p>Total Credit</p>
+        </div>
+        
+        <div class="stat-card">
+            <h3 id="client-profit-loss-total">0.00</h3>
+            <p>Profit/Loss Total</p>
+        </div>
+        
+        <div class="stat-card">
+            <h3 id="client-pending">0.00</h3>
+            <p>Pending Amount</p>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="admin-uuid" value="{{ admin_uuid }}">
+<input type="hidden" id="client-id" value="{{ client_id }}">
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadClientRecords('{{ admin_uuid }}', {{ client_id }});
+    });
+</script>
+{% endblock %}

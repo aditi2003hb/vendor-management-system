@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Clients Management</h2>
+    
+    <form id="add-client-form">
+        <div class="form-group">
+            <label for="client-name">Name</label>
+            <input type="text" id="client-name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="client-username">Username</label>
+            <input type="text" id="client-username" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="client-location">Location</label>
+            <input type="text" id="client-location" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="client-phone">Phone Number</label>
+            <input type="text" id="client-phone" required>
+        </div>
+        
+        <button type="submit" class="btn">Add Client</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Clients List</h2>
+    <table id="clients-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Location</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Clients will be loaded here -->
+        </tbody>
+    </table>
+</div>
+
+<!-- Edit Client Modal -->
+<div id="edit-client-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: var(--surface-color); padding: 20px; border-radius: 8px; width: 500px;">
+        <h2>Edit Client</h2>
+        <form id="edit-client-form">
+            <input type="hidden" id="edit-client-id">
+            
+            <div class="form-group">
+                <label for="edit-client-name">Name</label>
+                <input type="text" id="edit-client-name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-client-username">Username</label>
+                <input type="text" id="edit-client-username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-client-location">Location</label>
+                <input type="text" id="edit-client-location" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-client-phone">Phone Number</label>
+                <input type="text" id="edit-client-phone" required>
+            </div>
+            
+            <button type="submit" class="btn">Update Client</button>
+            <button type="button" class="btn" onclick="document.getElementById('edit-client-modal').style.display='none'">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<input type="hidden" id="admin-uuid" value="{{ admin_uuid }}">
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadClients('{{ admin_uuid }}');
+    });
+</script>
+{% endblock %}
